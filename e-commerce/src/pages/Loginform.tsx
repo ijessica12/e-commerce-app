@@ -1,0 +1,54 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from '../context/AuthContext';
+
+export default function Loginform() {
+    const navigate = useNavigate();
+    const { login } = useAuth();
+    const [email, setEmail] = useState<string>("");
+    const [password, setpassword] = useState<string>("");
+    const handleEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setEmail(e.target.value);
+    }
+    const handlePassword = (e: React.ChangeEvent<HTMLInputElement>) => {
+        let value = e.target.value;
+        setpassword(value);
+    }
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!email || !password) {
+            alert("all field required");
+            return;
+        }
+        try {
+            const res = await fetch('https://api.escuelajs.co/api/v1/users');
+            const data = await res.json();
+            console.log(data);
+            const foundUser = data.find(
+                (user: any) =>
+                    user.email === email && user.password === password);
+            if (foundUser) {
+                login(foundUser);
+                navigate("/categories");
+            } else {
+                alert("Invalid credentials");
+            }
+        } catch (error) {
+            console.error("Login error:", error);
+        }
+
+
+    }
+    return (
+        <>
+            <form onSubmit={handleSubmit}>
+                <label htmlFor="email">Email</label>
+                <input type="text" name="email" value={email} onChange={handleEmail} />
+                <label htmlFor="password">Password</label>
+                <input type="password" name="password" value={password} onChange={handlePassword} />
+                <button type="submit">Login</button>
+            </form>
+        </>
+    )
+
+}
