@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-
+import './page.css'
 function ProductDetails() {
     const { productId } = useParams();
     const [product, setProduct] = useState<any | undefined>()
@@ -11,12 +11,12 @@ function ProductDetails() {
             .catch(err => console.error(err))
     }, [productId])
     return (
-        <div>
+        <div className='detail-container'>
             <h2>Product Details</h2>
-            <p>Product Id: {productId}</p>
-            <p>Name: {product?.title}</p>
-            <p>Price: $ {product?.price}</p>
-            <p>Description: {product?.description}</p>
+            <p><span>Product Id:</span> {productId}</p>
+            <p><span>Name:</span> {product?.title}</p>
+            <p><span>Price:</span> $ {product?.price}</p>
+            <p><span>Description:</span> {product?.description}</p>
         </div>
     )
 }

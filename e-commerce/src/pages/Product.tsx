@@ -1,41 +1,34 @@
-import { useEffect, useState } from 'react'
-import './Categories.css'
+import './page.css'
+import useFetch from '../hook/useFetch';
 import { useNavigate, useParams } from 'react-router-dom';
+
+type Product = {
+    id: number;
+    title: string;
+    images: string[];
+    price: number;
+}
+
 function Products() {
     const navigate = useNavigate();
     const { categoryId } = useParams();
-    const [products, setProducts] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
-    useEffect(() => {
-        if (!categoryId) return;
-        fetch(`https://api.escuelajs.co/api/v1/products/?categoryId=${categoryId}`)
-            .then(res => res.json())
-            .then(data => {
-                if (Array.isArray(data)) {
-                    setProducts(data);
-                } else {
-                    console.error('unexpected response');
-                    setProducts([]);
-                }
-            })
-            .finally(() => setLoading(false))
-            , [categoryId]
-    });
-    if (loading) return <p>Loading.....</p>
+    const { data, loading, error } = useFetch<Product[]>(`https://api.escuelajs.co/api/v1/products/?categoryId=${categoryId}`)
 
+    if (loading) return <p>Loading.....</p>
+    if (error) return <p>Error : {error}</p>
     return (
         <div>
             <h2>Products</h2>
             <div className='category-container'>
-                {
-                    products.map((product) => (
-                        <div key={product.id} className='category-card'>
-                            <img src={product.images?.[0]} alt={product.title} onClick={() => navigate(`/product/${product.id}`)} />
-                            <p>{product.title}</p>
+                {data?.map((product: Product) => (
+                    <div key={product.id} className='category-card'>
+                        <img src={product.images?.[0]} alt={product.title} onClick={() => navigate(`/products/${product.id}`)} />
+                        <p>{product.title}</p>
+                        <p>${product.price.toFixed(2)}</p>
 
-                        </div>
+                    </div>
 
-                    ))
+                ))
 
                 }
             </div>

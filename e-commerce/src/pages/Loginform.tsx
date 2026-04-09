@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from '../context/AuthContext';
+import './page.css'
 
 export default function Loginform() {
     const navigate = useNavigate();
@@ -41,12 +42,12 @@ export default function Loginform() {
     }
     return (
         <>
-            <form onSubmit={handleSubmit}>
-                <label htmlFor="email">Email</label>
-                <input type="text" name="email" value={email} onChange={handleEmail} />
-                <label htmlFor="password">Password</label>
-                <input type="password" name="password" value={password} onChange={handlePassword} />
-                <button type="submit">Login</button>
+            <form onSubmit={handleSubmit} className="login-container">
+                <label htmlFor="email" className="login-label">Email</label>
+                <input type="text" name="email" value={email} onChange={handleEmail} className="login-input" />
+                <label htmlFor="password" className="login-label">Password</label>
+                <input type="password" name="password" value={password} onChange={handlePassword} className="login-input" />
+                <button type="submit" className="login-button">Login</button>
             </form>
         </>
     )
