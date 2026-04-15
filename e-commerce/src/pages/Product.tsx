@@ -18,6 +18,7 @@ function Products() {
     if (error) return <p>Error : {error}</p>
     return (
         <div>
+            <button onClick={(() => { navigate(-1) })} className='category-container-button'>Back</button>
             <h2>Products</h2>
             <div className='category-container'>
                 {data?.map((product: Product) => (
@@ -33,7 +34,7 @@ function Products() {
                 }
             </div>
 
-        </div>
+        </div >
     )
 }
 

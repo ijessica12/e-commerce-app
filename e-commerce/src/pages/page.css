@@ -35,6 +35,13 @@ h2 {
     margin-bottom: 20px;
 }
 
+.category-card-button {
+    padding: 5px 10px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
 
 .login-container {
     display: flex;
@@ -85,4 +92,12 @@ h2 {
 .detail-container p span {
     font-weight: bold;
 
+}
+
+.detail-container button {
+    padding: 5px 10px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
 }
