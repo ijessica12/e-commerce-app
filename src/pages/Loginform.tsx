@@ -12,7 +12,7 @@ export default function Loginform() {
         setEmail(e.target.value);
     }
     const handlePassword = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let value = e.target.value;
+        const value = e.target.value;
         setpassword(value);
     }
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -26,7 +26,7 @@ export default function Loginform() {
             const data = await res.json();
             console.log(data);
             const foundUser = data.find(
-                (user: any) =>
+                (user: { email: string; password: string }) =>
                     user.email === email && user.password === password);
             if (foundUser) {
                 login(foundUser);

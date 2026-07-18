@@ -20,7 +20,7 @@ function App() {
     <>
       <Routes>
 
-        <Route path="/login" element={<Loginform />} />
+        <Route path="/" element={<Loginform />} />
         <Route element={<ProtectedRoute />}>
           <Route element={<Layout />}>
             <Route path="/categories" element={<Categories />} />
